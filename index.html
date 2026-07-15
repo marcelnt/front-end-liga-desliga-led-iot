@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel IoT - Controle de LED</title>
+    
+
+    <style>
+        /* Estilização moderna e limpa (CSS) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Indicador de Status da Conexão */
+        .status-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f8f9fa;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ff9800; /* Laranja = Conectando */
+            transition: background-color 0.3s ease;
+        }
+
+        .status-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        /* Botões de Ação */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        button {
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-on {
+            background-color: #2ec4b6;
+            color: white;
+            box-shadow: 0 4px 12px rgba(46, 196, 182, 0.2);
+        }
+
+        .btn-on:hover {
+            background-color: #25a89c;
+            transform: translateY(-2px);
+        }
+
+        .btn-off {
+            background-color: #e71d36;
+            color: white;
+            box-shadow: 0 4px 12px rgba(231, 29, 54, 0.2);
+        }
+
+        .btn-off:hover {
+            background-color: #c5162b;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background-color: #dee2e6;
+            color: #adb5bd;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+    </style>
+
+    <script src="js/comandos.js" defer type="module"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Painel de Controle IoT</h1>
+        <p class="subtitle">Curso de IoT - SENAI</p>
+
+        <!-- Status da Conexão com o Broker -->
+        <div class="status-container">
+   
+        </div>
+
+        <!-- Botões de Controle -->
+        <div class="button-group">
+            <button id="btnOn" class="btn-on" >
+                💡 Ligar LED
+            </button>
+            <button id="btnOff" class="btn-off" >
+                🔌 Desligar LED
+            </button>
+        </div>
+    </div>
+
+    
+</body>
+</html>
